@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    <title>Chiang Mai 2026</title>
+
+    <style>
+        /* ========================================
+           核心樣式定義區塊 (CSS Variables)
+           ========================================
+        */
+        :root {                      /* 代表整個文件根節點，一般用來放「全域」CSS 變數 */
+        --primary: #ACD6FF;      /* 主色：通常是品牌色或主要按鈕背景色（藍色系） */
+        --primary-light: #D2E9FF;/* 主色的淺色版本：可用在背景、hover、標籤底色等 */
+        --primary-dark: #66B3FF; /* 主色的深色版本：可用在滑過、active 狀態、標題等 */
+        --accent: #ff4081;       /* 強調色 / 點綴色（粉紅色系），用來做重點按鈕、連結或標記 */
+        --success: #2e7d32;      /* 成功狀態色（綠色）：例如表單送出成功、狀態標籤 Success */
+        --warning: #f57f17;      /* 警告狀態色（橘黃）：例如提醒、即將到期、Warning 標籤 */
+        --danger: #d32f2f;       /* 錯誤 / 危險色（紅）：例如錯誤訊息、刪除按鈕、Danger 標籤 */
+        --bg: #f8fbfe;           /* 預設背景色：比純白稍微偏淡藍，可讓畫面更柔和 */
+        --white: #ffffff;        /* 純白色：常用在卡片背景、按鈕文字、面板等 */
+        --text-main: #2c3e50;    /* 主要文字顏色：深藍灰，比全黑好閱讀、較不刺眼 */
+        --text-muted: #546e7a;   /* 次要文字顏色：用在說明文字、註腳、輕度提示 */
+        --border: #edf2f7;       /* 邊框顏色：淡灰藍，用在卡片、輸入框的邊線 */
+        --radius: 16px;          /* 統一圓角大小：可用在卡片、按鈕，保持視覺一致 */
+       }
+
+          
+        }
+
+        /* ========================================
+           基礎排版重置
+           ========================================
+        */
+        /* 全域樣式重置：確保所有元素行為一致，避免瀏覽器預設差異 */
+* {
+    box-sizing: border-box;    /* 盒模型改用 border-box，讓 padding+border 不影響寬度計算 */
+    margin: 0;                /* 清空所有元素的預設外邊距 */
+    padding: 0;               /* 清空所有元素的預設內邊距 */
+}
+
+/* Body 基礎樣式：設定全站文字與背景 */
+body {
+    font-family: "SimSun", "宋體", "Noto Serif TC", "Microsoft JhengHei", serif;
+    /* 解釋：SimSun=標準宋體（Windows內建） → 宋體（中文名稱） → Noto Serif TC（Google 思源宋體，跨平台） → 微軟正黑 → 預設serif */
+    line-height: 1.8;             /* 行高 1.8 倍：讓中文閱讀更舒適（比 1.5 略寬鬆） */
+    background-color: var(--bg);  /* 背景色：使用前面定義的淡藍背景 */
+    color: var(--text-main);      /* 主要文字色：深藍灰色 */
+    padding-bottom: 80px;         /* 底部留白 80px：通常是給固定底部的導航列或 footer 預留空間 */
+}
+
+
+        /* ========================================
+           頁首 (Header)
+           ========================================
+        /* 頁首區域：主要導覽與標題區，通常是訪客第一眼看到的區域 */
+header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));  /* 135度漸層：深藍→藍色，很有現代感 */
+    color: white;                         /* 文字全白，與藍背景對比清晰 */
+    text-align: center;                   /* 置中對齊，適合標題展示 */
+    padding: 60px 20px;                   /* 上下60px、左右20px內邊距，桌面/手機皆適配 */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);  /* 底層陰影：增加層次感，像浮在內容上方 */
+}
+
+header h1 {                               /* 頁首主標題 */
+    font-size: 2.4rem;                    /* 大小約38px（桌面），響應式會自動調整 */
+    letter-spacing: 4px;                  /* 字間距4px，拉開距離更有質感 */
+    margin-bottom: 10px;                  /* 標題底下留白10px */
+}
+
+header p {                                /* 頁首副標題/說明文字 */
+    font-size: 1.1rem;                    /* 約17px，比一般文字略大 */
+    opacity: 0.9;                         /* 透明度90%，稍微淡化，凸顯 h1 主角地位 */
+}
+
+        /* ========================================
+           主要導航列 (Sticky Navigation)
+           ========================================
+        /* 主導航列：置頂滾動菜單，支援手機滑動 */
+nav.main-nav {
+    display: flex;                    /* 水平排列導航按鈕 */
+    overflow-x: auto;                 /* 水平滾動：手機螢幕小的時候可以左右滑 */
+    background-color: var(--white);   /* 白色背景 */
+    position: sticky;                 /* 黏性定位：滾動時停在頂部 */
+    top: 0;                           /* 貼頂 0px */
+    z-index: 1000;                    /* 層級很高，不會被其他元素蓋住 */
+    border-bottom: 2px solid var(--p-blue);  /* 底部藍色邊線（注意：var(--p-blue) 可能要改成 var(--primary)） */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* 微陰影，增加層次 */
+    scrollbar-width: none;            /* Firefox：隱藏滾動條 */
+}
+
+nav.main-nav::-webkit-scrollbar { /* Chrome/Safari：隱藏滾動條 */
+    display: none;
+}
+
+nav.main-nav button {             /* 每個導航按鈕 */
+    background: none;             /* 無背景 */
+    border: none;                 /* 無邊框 */
+    padding: 18px 25px;           /* 內邊距：高18px寬25px */
+    cursor: pointer;              /* 滑鼠小手 */
+    font-weight: 700;             /* 加粗 */
+    color: var(--primary-dark);   /* 深藍色文字 */
+    font-size: 1rem;              /* 16px */
+    white-space: nowrap;          /* 文字不換行 */
+    transition: 0.3s;             /* 0.3秒過渡動畫 */
+}
+
+nav.main-nav button.active {      /* 當前選中狀態 */
+    background-color: var(--primary);  /* 藍色背景 */
+    color: white;                 /* 白色文字 */
+}
+
+
+        /* ========================================
+           內容容器佈局
+           ========================================
+        */
+       /* 主要內容容器：限制最大寬度，置中顯示 */
+.container {
+    max-width: 900px;              /* 最大寬度900px，適合桌面閱讀（約75%螢幕寬度） */
+    margin: 15px auto;             /* 上下15px、左右自動置中 */
+    background: white;             /* 白色背景，與淡藍 body 背景形成對比 */
+    padding: 15px;                 /* 內邊距15px，內容不貼邊 */
+    border-radius: 12px;           /* 圓角12px，配合 var(--radius: 16px) 風格 */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);  /* 超淡陰影，微浮雕效果 */
+}
+
+/* 頁面內容區塊：用於 SPA（單頁切換） */
+.page {
+    display: none;                 /* 預設隱藏所有頁面 */
+    animation: fadeIn 0.5s ease-in-out;  /* 顯示時觸發淡入動畫 */
+}
+
+.page.active {                     /* 當前活躍頁面 */
+    display: block;                /* 只顯示.active 的頁面 */
+}
+
+/* 淡入動畫定義：0.5秒漸現 + 向上滑入 */
+@keyframes fadeIn {
+    from { 
+        opacity: 0;                /* 開始時完全透明 */
+        transform: translateY(10px); /* 從下方10px滑入 */
+    }
+    to { 
+        opacity: 1;                /* 結束時完全不透明 */
+        transform: translateY(0);  /* 回到原位 */
+    }
+}
+
+        /* ========================================
+           卡片元件 (Cards)
+           ========================================
+        /* 內容卡片：用來包裝每個功能區塊（如登入表單、文章區等） */
+.card {
+    background: var(--white);             /* 純白背景 */
+    border-radius: var(--radius);         /* 使用全域圓角變數（16px） */
+    padding: 30px;                        /* 內邊距30px，內容有呼吸空間 */
+    margin-bottom: 35px;                  /* 卡片間垂直間距 */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);  /* 柔和陰影，微浮動效果 */
+    border: 1px solid var(--border);      /* 淡邊框，定義卡片邊界 */
+    border-top: 8px solid var(--primary); /* 頂部藍色標記條，視覺識別度高 */
+}
+
+h2 {  /* 二級標題：區塊主標題 */
+    color: var(--primary-dark);           /* 深藍色，權威感 */
+    margin-bottom: 25px;                  /* 下方留白 */
+    border-left: 6px solid var(--primary); /* 左側藍色標記線 */
+    padding-left: 15px;                   /* 標記線旁留白 */
+}
+
+h3 {  /* 三級標題：小區塊標題 */
+    color: var(--primary);                /* 藍色 */
+    margin-top: 30px;                     /* 上方間距 */
+    margin-bottom: 15px;                  /* 下方間距 */
+    border-bottom: 1px dashed var(--primary-light); /* 底部淺藍虛線 */
+    padding-bottom: 8px;                  /* 虛線下方留白 */
+}
+
+
+        /* ========================================
+           子天數切換鈕
+           ========================================
+        /* 子天數切換鈕：水平排列的小型切換按鈕 */
+.sub-nav {
+    display: flex;           /* 水平排列 */
+    flex-wrap: wrap;         /* 螢幕小就自動換行 */
+    gap: 10px;               /* 按鈕間距10px（現代CSS，取代margin） */
+    margin-bottom: 25px;     /* 底下留白 */
+}
+
+.sub-btn {                 /* 子天數切換鈕：圓潤標籤風格 */
+    background-color: var(--white);    /* 白色底 */
+    border: 2px solid var(--primary);  /* 藍色邊框 */
+    color: var(--primary);             /* 藍色文字 */
+    padding: 10px 20px;                /* 內邊距 */
+    border-radius: 30px;               /* 大圓角，像藥丸按鈕 */
+    font-weight: bold;                 /* 加粗 */
+    cursor: pointer;                   /* 小手 */
+    transition: 0.3s;                  /* 平滑過渡 */
+}
+
+.sub-btn.active {          /* 選中狀態 */
+    background-color: var(--primary);  /* 藍底 */
+    color: white;                      /* 白字 */
+}
+
+.item-content {            /* 切換內容區塊 */
+    display: none;         /* 預設隱藏 */
+}
+
+.item-content.active {     /* 當前顯示內容 */
+    display: block;        /* 只顯示.active的內容 */
+}
+
+
+        /* ========================================
+           表格設計 (嚴格遵守欄位要求)
+           ========================================
+       /* 資料表格：100%寬度，無間距邊框 */
+table { 
+    width: 100%;                   /* 填滿容器寬度 */
+    border-collapse: collapse;     /* 邊框合併，無雙線 */
+    margin-top: 12px;              /* 上方間距 */
+    font-size: 0.85em;             /* 85%尺寸，緊湊顯示 */
+}
+
+table th, table td {               /* 表頭與儲存格 */
+    border: 1px solid #eee;        /* 淺灰邊框 */
+    padding: 10px;                 /* 內邊距 */
+    text-align: left;              /* 左對齊 */
+}
+
+table th {                         /* 表頭特別樣式 */
+    background-color: var(--primary-light);  /* 淺藍背景（修正：原s-blue） */
+    color: var(--primary-dark);    /* 深藍文字（修正：原d-blue） */
+}
+
+/* 狀態標籤：用於分類、狀態顯示 */
+.tag { 
+    background: var(--primary-light);    /* 淺藍底（修正：原s-blue） */
+    color: var(--primary-dark);          /* 深藍字（修正：原d-blue） */
+    padding: 2px 8px;                    /* 小內邊距 */
+    border-radius: 4px;                  /* 小圓角 */
+    font-size: 0.8em;                    /* 超小字 */
+    font-weight: bold;                   /* 加粗 */
+    margin-right: 5px;                   /* 右間距 */
+    display: inline-block;               /* 避免inline空白問題 */
+}
+
+        /* ========================================
+           功能性按鈕與標籤
+           ========================================
+        /* 通用導航按鈕：Google藍風格 */
+.nav-btn {
+    display: inline-block;             /* 像按鈕一樣有固定尺寸 */
+    background-color: #4285F4;         /* Google藍 */
+    color: white !important;           /* 強制白字（!important覆蓋繼承） */
+    text-decoration: none;             /* 無底線 */
+    padding: 8px 12px;                 /* 小內邊距 */
+    border-radius: 8px;                /* 中圓角 */
+    font-size: 0.85rem;                /* 小字 */
+    font-weight: bold;                 /* 加粗 */
+    transition: 0.2s;                  /* 快速hover動畫 */
+}
+
+.nav-btn:hover {
+    background-color: #3367d6;         /* hover深藍 */
+}
+
+/* 狀態標籤基礎樣式 */
+.status-tag {
+    padding: 4px 10px;                 /* 小內邊距 */
+    border-radius: 6px;                /* 小圓角 */
+    font-size: 0.8rem;                 /* 超小字 */
+    font-weight: bold;                 /* 加粗 */
+    margin-right: 5px;                 /* 右間距 */
+}
+
+.go {                              /* 綠色「前進」標籤 */
+    background-color: #e3f2fd; color: #1976d2; 
+}
+
+.back {                            /* 紫色「返回」標籤 */
+    background-color: #f3e5f5; color: #7b1fa2; 
+}
+
+/* 一鍵複製文字框：黃色虛線風格 */
+.copy-box {
+    background-color: #fffde7;         /* 淺黃背景 */
+    border: 2px dashed #fbc02d;        /* 
+
+      /* ========================================
+   返回頂部按鈕樣式
+   ========================================
+/* 返回頂部按鈕：滾動長頁時方便返回 */
+.back-to-top {
+    position: fixed;                   /* 固定定位，跟隨滾動 */
+    bottom: 30px;                      /* 距離底部30px */
+    right: 20px;                       /* 距離右側20px */
+    width: 50px; height: 50px;         /* 正圓形50x50px */
+    background-color: var(--primary);  /* 主藍色背景 */
+    color: white;                      /* 白字（通常放箭頭↑符號） */
+    border-radius: 50%;                /* 完全圓形 */
+    display: none;                     /* 初始隱藏，JS滾動時顯示 */
+    align-items: center;               /* 垂直置中 */
+    justify-content: center;           /* 水平置中 */
+    text-decoration: none;             /* 無底線 */
+    font-size: 24px;                   /* 大圖示 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);  /* 明顯陰影 */
+    z-index: 2000;                     /* 高層級，不被蓋住 */
+    transition: all 0.3s ease;         /* 所有變化0.3秒動畫 */
+    cursor: pointer;                   /* 小手 */
+    border: none;                      /* 無邊框 */
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-dark);  /* hover深藍 */
+    transform: translateY(-5px);       /* 向上浮動5px，很有互動感 */
+}
+  /* 可勾選清單樣式 */
+.checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-item input {
+    display: none;  /* 隱藏原生checkbox */
+}
+
+.checkmark {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--primary-light);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.checkbox-item input:checked + .checkmark {
+    background: var(--success);  /* 綠色 */
+    border-color: var(--success);
+    color: white;
+}
+
+.checkbox-item input:checked + .checkmark::after {
+    content: "✅";  /* 勾勾 */
+    font-size: 16px;
+}
+
+#progress {
+    font-weight: bold;
+    color: var(--primary);
+    margin-left: 15px;
+    font-size: 1.1rem;
+}
+
+  .container-inner { max-width: 1000px; margin: 0 auto; }
+.metro-grid { display: flex; gap: 25px; align-items: center; flex-wrap: wrap; }
+.metro-info { flex: 2; }
+.price-table table { font-size: 0.9rem; }
+.action-buttons { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+.map-placeholder { background: var(--white); padding: 20px; border-radius: 12px; text-align: center; }
+.fare-calculator select { padding: 10px; border: 2px solid var(--border); border-radius: 8px; font-size: 1rem; }
+.highlight { border-top: 8px solid var(--warning) !important; }
+@media (max-width: 768px) { .metro-grid { flex-direction: column; text-align: center; } }
+
+/* 阿美橫町店家表樣式 */
+.shop-section { margin-top: 40px; padding-top: 30px; border-top: 3px dashed var(--primary-light); }
+.filter-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-btn { 
+    background: var(--white); border: 2px solid var(--primary-light); color: var(--primary);
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; transition: 0.3s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.tag { 
+    padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin: 2px;
+}
+.snack { background: var(--warning); color: white; }
+.souvenir { background: var(--success); color: white; }
+.gyutan { background: var(--primary); color: white; }
+.yakiniku { background: var(--danger); color: white; }
+#ame-table th { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+#ame-table td { font-size: 0.9rem; }
+  
+/* 🔥 立即統一所有表格寬度（通用版） */
+table { 
+    table-layout: fixed !important; 
+    width: 100% !important; 
+    font-size: 0.9rem;
+}
+
+/* 行程表 + 行前準備 (5欄或3欄) */
+#checklist th:nth-child(1), #checklist td:nth-child(1) { width: 25% !important; }
+#checklist th:nth-child(2), #checklist td:nth-child(2) { width: 55% !important; }
+#checklist th:nth-child(3), #checklist td:nth-child(3) { width: 20% !important; }
+
+.item-content table:not(.shop-table) th:nth-child(1), .item-content table:not(.shop-table) td:nth-child(1) { width: 10% !important; }
+.item-content table:not(.shop-table) th:nth-child(2), .item-content table:not(.shop-table) td:nth-child(2) { width: 25% !important; }
+.item-content table:not(.shop-table) th:nth-child(3), .item-content table:not(.shop-table) td:nth-child(3) { width: 25% !important; }
+.item-content table:not(.shop-table) th:nth-child(4), .item-content table:not(.shop-table) td:nth-child(4) { width: 25% !important; }
+.item-content table:not(.shop-table) th:nth-child(5), .item-content table:not(.shop-table) td:nth-child(5) { width: 15% !important; }
+
+/* 店家表專用 (6欄) */
+.shop-section table { min-width: 800px !important; }
+.shop-section th:nth-child(1), .shop-section td:nth-child(1) { width: 18% !important; }
+.shop-section th:nth-child(2), .shop-section td:nth-child(2) { width: 12% !important; }
+.shop-section th:nth-child(3), .shop-section td:nth-child(3) { width: 20% !important; }
+.shop-section th:nth-child(4), .shop-section td:nth-child(4) { width: 12% !important; }
+.shop-section th:nth-child(5), .shop-section td:nth-child(5) { width: 10% !important; }
+.shop-section th:nth-child(6), .shop-section td:nth-child(6) { width: 28% !important; }
+
+th, td { 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap; 
+}
+/* 頁面切換核心 */
+.item-content { 
+    display: none; 
+}
+.item-content.active { 
+    display: block !important; 
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>2026 Chiang Mai</h1>
+    <p>2/21-2/26</p>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <button onclick="showPage('prepare')">🎒 行前準備</button>
+    <button onclick="showPage('days')" class="active">📅 每日行程表</button>
+    <button onclick="showPage('stay')">🏠 住宿與導航</button>
+    <button onclick="showPage('metro')">🚇 交通</button>
+    <button onclick="showPage('safety')">🚨 緊急安全醫療</button>
+    <button onclick="showPage('family')">👵 長輩照顧細節</button>
+    <button onclick="showPage('finance')">💰 預算費用清單</button>
+</nav>
+  
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰國清邁6日行程規劃</title>
+    <style>
+        /* 貼上前面所有 CSS (:root 到 .back-to-top) */
+        /* 新增表格包裝與響應式 */
+        .table-wrap { overflow-x: auto; margin: 20px 0; }
+        table thead th { background: var(--primary-light) !important; }
+        @media (max-width: 768px) { .sub-nav button { font-size: 0.9rem; padding: 8px 16px; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 準備清單頁 -->
+        <div id="prepare" class="page">
+            <div class="card">
+                <h2>🎒 出發前最後檢查</h2>
+              <!-- 準備清單表格 - 可勾選版本 -->
+<div class="table-wrap">
+    <table id="checklist">
+        <tr><th>項目</th><th>說明</th><th>狀態</th></tr>
+        <tr>
+            <td><b>泰國電子入境卡TDAC</b></td>
+            <td>入境前72小時內完成線上申請，將入境卡QR Code 截圖<br>申請連結:<a href="https://tdac.immigration.go.th/arrival-card/#/home" class="nav-btn" target="_blank">🔗</a></td>
+            <td><label class="checkbox-item"><input type="checkbox"><span class="checkmark"></span></label></td>
+        </tr>
+        <tr>
+            <td><b>網卡/WiFi</b></td>
+            <td>確認漫遊開啟或實體卡已放進包包</td>
+            <td><label class="checkbox-item"><input type="checkbox"><span class="checkmark"></span></label></td>
+        </tr>
+        <tr>
+            <td><b>換匯/信用卡</b></td>
+            <td>建議在台灣的銀行換取少量泰銖，或帶美金或台幣到清邁當地的換匯店（如SuperRich）換取 (部分店家不能刷卡)</td>
+            <td><label class="checkbox-item"><input type="checkbox"><span class="checkmark"></span></label></td>
+        </tr>
+      <tr>
+            <td><b>常備藥</b></td>
+            <td>血壓藥、感冒藥、暈車藥、腸胃藥 (隨身攜帶)</td>
+            <td><label class="checkbox-item"><input type="checkbox"><span class="checkmark"></span></label></td>
+        </tr>
+    </table>
+    <div style="text-align:center; margin-top:15px;">
+    <button class="flat-btn" onclick="checkAll()">全選/全不選</button>
+    <button class="flat-btn" onclick="resetChecklist()">重置</button>
+    <span id="progress">0/4 完成</span>
+</div>
+
+</div>
+   
+                <div class="info-box">
+                </div>
+            </div>
+        </div>
+
+        <!-- 每日行程頁 -->
+        <div id="days" class="page active">
+            <div class="sub-nav">
+                <button class="sub-btn active" onclick="showSub('d1', this)">D1 (2/21)</button>
+                <button class="sub-btn" onclick="showSub('d2', this)">D2 (2/22)</button>
+                <button class="sub-btn" onclick="showSub('d3', this)">D3 (2/23)</button>
+                <button class="sub-btn" onclick="showSub('d4', this)">D4 (2/24)</button>
+                <button class="sub-btn" onclick="showSub('d5', this)">D5 (2/25)</button>
+                <button class="sub-btn" onclick="showSub('d6', this)">D6 (2/26)</button>
+            </div>
+
+            <!-- D1 內容 -->
+            <div id="d1" class="item-content active">
+                <div class="card">
+                    <h2>✈️ Day 1：抵達Chiang Mai</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>時間</th><th>景點項目</th><th></th><th>備註</th><th>導航</th></tr></thead>
+                            <tbody>
+                                <tr><td>16:15</td><td>清邁國際機場CNX</td><td>抵達與入境</td><td>準備好 TDAC QR Code</td><td>-</td></tr>
+                              <tr><td></td><td>前往飯店CHINO @NIMMAN Luxury Boutique Hotel</td><td> CHECK IN</td><td></td><td><a href="https://www.google.com/maps/place/CHINO+@NIMMAN+Luxury+Boutique+Hotel/@18.797905,98.9629723,17z/data=!3m1!4b1!4m9!3m8!1s0x30da3b66693d3c7f:0x51a7c8b4ae1175c1!5m2!4m1!1i2!8m2!3d18.7978999!4d98.9655472!16s%2Fg%2F11vd66p_16?authuser=0&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🏠</a></td></tr>
+                                <tr><td>18:00</td><td>Kiat Niyom</td><td>享用晚餐</td><td>特色泰國菜</td><td><a href="https://www.google.com/maps/place/Kiat+Niyom+(Local+Thai+Food)/@18.7932758,98.9718278,20z/data=!4m15!1m8!3m7!1s0x30da255ee870a2bf:0x9e5940a5c43c589!2sKiat+Niyom+(Local+Thai+Food)!8m2!3d18.7932913!4d98.9720956!10e9!16s%2Fg%2F11y2ckxbsg!3m5!1s0x30da255ee870a2bf:0x9e5940a5c43c589!8m2!3d18.7932913!4d98.9720956!16s%2Fg%2F11y2ckxbsg?authuser=0&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🍖</a></td></tr>
+                                <tr><td>19:30</td><td>自由活動or返回飯店</td><td></td><td></td><td>-</td></tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+              <!--  -->
+<div class="shop-section">
+    <h3 style="color: var(--accent); margin: 30px 0 15px 0;"></h3>
+    <div class="filter-tags" style="margin-bottom: 20px;">
+        
+            
+            <tbody>
+        </table>
+</div> </div> </div> </div> 
+
+<!-- 🔥 D2完整更新版（） -->
+<div id="d2" class="item-content">
+    <div class="card">
+        <h2>🚌 Day 2：JJ MARKET 真心市集 → Chamcha Market 雨樹市集</h2>
+        
+<div class="table-wrap">
+            <table>
+                <thead><tr>
+                  <th>時間</th>
+                  <th>景點</th>
+                  <th>備註</th>
+                  <th>導航</th>
+                  </tr></thead>
+                <tbody>
+                    <tr style="background: #fff9c4;">
+                      <td>6:00-10:00</td>
+                      <td>飯店早餐</td>
+                      <td>飯店早餐用餐時間是6:00-10:00</td>
+                      <td>-</td>
+                      </tr>
+                    <tr style="background: var(--highlight);">
+                      <td>10:00</td>
+                      <td><b>JJ MARKET 真心市集</b></td>
+                      <td>JJ MARKET只有假日6:30-15:00</td>
+                      <td><a href="https://www.google.com/maps/place/Jing+Jai+Market+Chiang+Mai/@18.8059895,98.9930798,17z/data=!3m1!4b1!4m6!3m5!1s0x30da3ac0cb5efccd:0x9fbfb1d2cc918b06!8m2!3d18.8059844!4d98.9956547!16s%2Fg%2F11gv18_472?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🏠</a></td>
+                      </tr>
+                    <tr>
+                      <td>12:30</td>
+                      <td><b>離開JJ MARKET 吃中餐</b></td>
+                      <td>沒有預定餐廳，可以路上隨意吃點東西</td>
+                      <td><a href="https://maps.app.goo.gl/asakusa" class="nav-btn">⛩️</a></td></tr>
+                    <tr><td>14:00</td><td><b>CHAMCHAA 雨樹手工市集</b></td><td>主要營業時間為每週六、日上午 9:00 至下午 4:00</td><td><a href="https://maps.app.goo.gl/sumida" class="nav-btn">🌅</a></td>
+                    </tr>
+                    <tr>
+                      <td>16:00-18:30</td>
+                      <td><b>無安排行程</b></td>
+                      <td>逛尼曼或是去按摩</td>
+                      <td>-</td>
+                      </tr>
+                    <tr style="background: #fff9c4;">
+                      <td>18:30</td>
+                      <td><b>吃晚餐 OWL brasserie</b></td>
+                      <td> 歐式風與泰北風味融合的創意料理</td>
+                      <td><a href="https://www.google.com/maps/place/OWL+brasserie/data=!4m2!3m1!1s0x30da3b17b2dd8df7:0x3fb81178279d495e?sa=X&ved=1t:242&ictx=111" class="nav-btn" target="_blank">🍱</a></td>
+                    </tr>
+                  <tr>
+                    <td>19:30</td>
+                    <td>自由活動or返回飯店</td>
+                    <td></td>
+                    <td></td>
+                    <td>-</td> 
+                  </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- 🔥 D2尼曼區附近商家 -->
+<div class="shop-section">
+<h3>🍡 尼曼區附近商家 </h3>
+    <div class="table-wrap">
+            <table>
+                <thead><tr>
+                  <th>店名</th>
+                  <th>類型</th>
+                  <th>備註</th>
+                  <th>導航</th>
+                  </tr></thead>
+                <tbody>
+                      <tr>
+                      <td>Maya百貨</td>
+                      <td>購物商場</td>
+                      <td>商場內有藥妝店、美妝用品店、泰國超市、電影院等，想要買各種泰國伴手禮都可以在這裡入手</td>
+                      <td><a href="https://www.google.com/maps/place/MAYA+Lifestyle+Shopping+Center/@18.8013935,98.961485,16.5z/data=!4m6!3m5!1s0x30da3a61c9365a0b:0x248e54e7878f327e!8m2!3d18.8018785!4d98.9677295!16s%2Fg%2F1yprv63cp?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">📍</a></td>
+                      </tr>
+                   <tr>
+                      <td>尼曼路一號商場</td>
+                      <td>百貨商場</td>
+                      <td>商場結合飯店、購物、美食、生活、文化、藝術空間、酒吧<br>打卡拍照地點:紅磚牆與地標鐘樓</td>
+                      <td><a href="https://www.google.com/maps/place/%E5%B0%BC%E6%9B%BC%E4%B8%80%E8%99%9F/@18.7998793,98.9650449,17z/data=!3m1!4b1!4m6!3m5!1s0x30da3bf5284d07f1:0x39ff3a601ee23fb7!8m2!3d18.7998742!4d98.9676198!16s%2Fg%2F11gmz7v8_x?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">📍</a></td>
+                      </tr>
+                  <tr>
+                      <td>Ristr8to Original</td>
+                      <td>咖啡廳</td>
+                      <td>清邁有名的得獎咖啡店，主打黑咖啡。</td>
+                      <td><a href="https://www.google.com/maps/place/Ristr8to+Original/@18.7991812,98.9670904,17z/data=!4m6!3m5!1s0x30da3bb74108d421:0x282dda5f0077b66f!8m2!3d18.79913!4d98.9672299!16s%2Fg%2F11rjr32v3x?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D">📍</a></td>
+                      </tr>
+    
+    <div class="filter-tags">
+        
+</tbody>
+        </table>
+</div> </div> </div> </div> 
+
+
+       <!-- 🔥 D3完整版：竹編一條街 → 按摩 -->
+<div id="d3" class="item-content"> 
+    <div class="card">
+        <h2>🚌 Day 3：竹編一條街 → 按摩</h2>
+        
+        <!-- 時刻表 -->
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                  <th>時間</th>
+                  <th>景點</th>
+                  <th>交通</th>
+                  <th>備註</th>
+                  <th>導航</th>
+                  </tr></thead>
+                <tbody>
+                    <tr style="background: #fff9c4;">
+                      <td>6:00-10:00</td>
+                      <td>飯店早餐</td>
+                      <td></td>
+                      <td>早餐供應時間6:00-10:00</td>
+                      <td>-</td>
+                      </tr>
+                    <tr style="background: var(--highlight);">
+                      <td>11:30</td>
+                      <td><b>前往 美利亞酒店Check in</b></td>
+                      <td>搭車約20分鐘</td>
+                      <td>11:30 大廳集合</td>
+                      <td><a href="https://www.google.com/maps/place/%E6%B8%85%E9%82%81%E7%BE%8E%E5%88%A9%E4%BA%9E%E9%85%92%E5%BA%97/@18.7853022,99.0015002,18z/data=!3m1!4b1!4m9!3m8!1s0x30da3bae54e74dd3:0x4db450713b90aedf!5m2!4m1!1i2!8m2!3d18.7852997!4d99.0027877!16s%2Fg%2F11j5j5h4lc?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D"  class="nav-btn" target="_blank">🏠</a></td> 
+                      </tr>
+                    <tr>
+                      <td>12:00-16:00</td>
+                      <td><b>逛塔佩門、竹編一條街、跑咖啡廳</b></td>
+                      <td>步行10分</td>
+                      <td></td>
+                      <td><a href="https://goo.gl/maps/omotesando" class="nav-btn">💎</a></td>
+                      </tr>
+                    <tr style="background: var(--primary-light);">
+                      <td>16:00</td><td><b>按摩   Sense Massage Night Bazaar</b></td>
+                      <td>走路1分鐘</td><td>按摩時間1.5小時</td>
+                      <td><a href="https://www.google.com/maps/place/Sense+Massage+Night+Bazaar/@18.7855571,99.0004546,17z/data=!3m1!4b1!4m6!3m5!1s0x30da3b005e8e49af:0x55d467b25e20190b!8m2!3d18.785552!4d99.0030295!16s%2Fg%2F11vxw8z928?authuser=0&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D"  class="nav-btn" target="_blank">🌺</a></td>
+                      </tr>
+                    <tr style="background: #e3f2fd;">
+                      <td>19:00</td>
+                      <td>吃晚餐 Ekachan The Wisdom of Ethnic Thai Cuisine<br><b>2023、2024米其林必比登推薦餐廳，新派清邁風泰國料理</b></td>
+                      <td>走路3分鐘</td>
+                      <td>18:50飯店大廳集合</td>
+                      <td><a href="https://www.google.com/maps/place/Ekachan+The+Wisdom+of+Ethnic+Thai+Cuisine/@18.7831999,99.0035324,17z/data=!3m1!4b1!4m6!3m5!1s0x30da3b6297e2e7a7:0x70279d4e49574af4!8m2!3d18.7831999!4d99.0035324!16s%2Fg%2F11jzqr27gb?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🍚</a></td>
+                      </tr>
+                    <tr>
+                      <td>20:30後</td>
+                      <td><b>自由活動</b></td>
+                      <td></td>
+                      <td>有體力還可以四處逛逛、看夜景，也可以回飯店休息</td>
+                      <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 🔥 D3全30店超完整！ -->
+        <div class="shop-section">
+            
+            <div class="filter-tags">
+                
+</tbody>
+                </table>
+</div> </div> </div> </div> 
+
+
+           <!-- D4：老虎園 → 大象營 → 沾黏瀑布 -->
+<div id="d4" class="item-content">
+    <div class="card">
+        <h2>🚌 Day 4：一日包車行程 老虎園 → 大象營 → 沾黏瀑布</h2>
+        
+        <div class="table-wrap">
+            <table>
+        <thead>
+            <tr>
+                <th>時間</th>
+                <th>行程節點</th>
+                <th>交通/移動</th>
+                <th>重點提示</th>
+                <th>導航</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background: #fff9c4;">
+                <td>07:30</td>
+                <td><b>早餐時段</b></td>
+                <td>美利亞酒店</td>
+                <td>美利亞酒店早餐供應時間:6:30-10:30</td>
+                <td>-</td>
+            </tr>
+            <tr style="background: var(--primary-light);">
+                <td>09:00</td>
+                <td><b>美利亞酒店大廳集合</b></td>
+                <td>搭乘專車</td>
+                <td>出發前往老虎園</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>09:40</td>
+                <td>Tiger Kingdom 老虎園</td>
+                <td>包車</td>
+                <td>車程約 40 分鐘</td>
+                <td><a href="google.com/maps?hl=zh-TW&gl=tw&um=1&ie=UTF-8&fb=1&sa=X&ftid=0x30da3c2cd7ac2945:0x988b3163b1015f8" class="nav-btn" target="_blank">🐯</a></td>
+            </tr>
+            <tr>
+                <td>11:00</td>
+                <td><b>New Elephant Home 新大象之家</b></td>
+                <td>包車</td>
+                <td>大象保育的生態友善園區，可體驗親手製作營養球餵食、步道伴遊大象、在溪流幫大象洗澡</td>
+                <td><a href="https://www.google.com/maps/place/New+Elephant+Home/@19.1940683,98.8927586,17z/data=!3m1!4b1!4m6!3m5!1s0x30da0dbeb48d6bcd:0x22a63a90279e771e!8m2!3d19.1940633!4d98.8953335!16s%2Fg%2F11bzv5hnwq?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🐘</a></td>
+            </tr>
+            <tr>
+                <td>14:30</td>
+                <td><b>Bua Tong Waterfall 卜阿潼瀑布</b></td>
+                <td>包車</td>
+                <td>可赤腳或抓繩攀爬，體驗在天然石階上玩水與探險的樂趣，是消暑熱門的親子景點。</td>
+                <td><a href="https://www.google.com/maps/place/%E5%8D%9C%E9%98%BF%E6%BD%BC%E7%80%91%E5%B8%83/@19.0685548,99.0767827,17z/data=!4m10!1m2!2m1!1sbua+tong+waterfall!3m6!1s0x30da1be7f33a53bb:0x4c0e02726fe57473!8m2!3d19.0694446!4d99.079073!15sChJidWEgdG9uZyB3YXRlcmZhbGxaFCISYnVhIHRvbmcgd2F0ZXJmYWxskgENbmF0aW9uYWxfcGFya-ABAA!16s%2Fg%2F11c37zq6yg?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🌊</td>
+            </tr>
+            <tr style="background: var(--highlight);">
+                <td>17:00</td>
+                <td><b>回到美利亞酒店</b></td>
+                <td>包車</td>
+                <td></td>
+                <td>-</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td>19:00</td>
+                <td>晚餐 Baan Landai Fine Thai Cuisine<br><b></b></td>
+                <td>搭車約10分鐘</td>
+                <td>米其林推薦餐廳，古城區高人氣的泰式料理餐廳</td>
+                <td><a href="https://www.google.com/maps/place/Baan+Landai+Fine+Thai+Cuisine/@18.7940332,98.9848839,17z/data=!3m1!4b1!4m6!3m5!1s0x30da3bc9e21ed79f:0x5e0db4fab6865e88!8m2!3d18.7940281!4d98.9874588!16s%2Fg%2F11ghs9z5kl?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🍚</a></tr>
+            <tr>
+                <td>20:00後</td>
+                <td><b>自由活動</b></td>
+                <td></td>
+                <td></td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+        </div>
+
+
+        <!-- 站點指南 -->
+        <div class="table-wrap">
+          
+                
+              </tbody></table></div>
+
+<div class="shop-section">
+    
+    <div class="filter-tags">
+        
+            </tbody>
+        </table>
+</div> </div> </div> </div> 
+
+  <!-- D5：夜間動物園 -->
+<div id="d5" class="item-content">
+    <div class="card">
+        <h2>🏮 Day 5：夜間動物園</h2>
+        
+        <!-- 修正時刻表 -->
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                  <th>時間</th>
+                  <th>景點</th>
+                  <th>交通</th>
+                  <th>備註</th>
+                  <th>導航</th>
+                  </tr></thead>
+                <tbody>
+                    <tr>
+                      <td>13:30以前</td>
+                      <td>自由活動</td>
+                      <td></td>
+                      <td>可以去瓦洛洛買伴手禮<br><b><span class="status-tag go">午餐自理</span></b></td>
+                      <td>-</td>
+                    </tr>
+                    <tr style="background: var(--primary-light);">
+                      <td>13:30</td>
+                      <td><b>前往夜間動物園</b></td>
+                      <td>坐車約30分鐘</td>
+                      <td>13:20 美利亞酒店大廳集合<br>**鰻魚便當¥800**轉車吃，**3.5小時零趕**</td>
+                      <td><a href="https://www.google.com/maps/place/%E6%B8%85%E9%82%81%E5%A4%9C%E9%96%93%E5%8B%95%E7%89%A9%E5%9C%92/@18.7503125,98.9072266,14z/data=!4m9!3m8!1s0x30da37293ac232bf:0xcaafc0bee2a3f81a!5m2!4m1!1i2!8m2!3d18.7423503!4d98.9173241!16s%2Fm%2F09gj5fc?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🦒</a></tr>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td>晚餐<br>預計吃1921 house</td>
+                      <td>坐車</td>
+                      <td>尚未預定，可以臨時更改</td>
+                      <td><a href="https://www.google.com/maps/place/The+Service+at+1921+House/@18.7796413,98.9966259,16z/data=!4m6!3m5!1s0x30da3008acc5b979:0x6abd965564d3c4a1!8m2!3d18.7815271!4d99.0042074!16s%2Fg%2F11bzs1863d?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">🍚</a></tr>
+
+
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 站點指南 -->
+        <div class="table-wrap">
+           
+
+<!-- 🔥 D5全25店 (完整版) -->
+<div class="shop-section">
+    
+              </tbody>
+        </table>
+</div> </div> </div> </div> 
+
+
+ <!-- D6：最後補貨與賦歸 -->
+<div id="d6" class="item-content">
+    <div class="card">
+        <h2>✈️ Day 6：最後補貨與賦歸</h2>
+        
+        <!-- 修正時刻表 -->
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                 <th>時間</th>
+                                <th>景點項目</th>
+                                <th>交通動線關鍵</th>
+                                <th>備註</th>
+                                <th>導航</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>11:00</td>
+                                <td>酒店退房</td>
+                                <td></td>
+                                <td>行李寄存酒店</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>11:00-14:30</td>
+                                <td>自由活動</td>
+                                <td>走路或搭車</td>
+                                <td>可以去跑咖啡廳、按摩 (有需要可以代訂)<br>逛街買伴手禮與零食</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>14:30</td>
+                                <td><span class="status-tag go">出發</span>前往機場<br></td>
+                                <td>清邁國際機場CNX</td>
+                                <td></td>
+                                <td><a href="https://www.google.com/maps/place/%E6%B8%85%E9%82%81%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4/@18.7726007,98.977774,15z/data=!4m6!3m5!1s0x30da3088e698f189:0xa02474e3fd934597!8m2!3d18.7692428!4d98.9681891!16zL20vMDFuZmdu?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank">✈️</a></tr>
+               </tbody>
+        </table>
+</div> </div> </div> </div> 
+
+
+    <div id="stay" class="page">
+        <div class="card">
+            <h2>🏠 住宿地點：<br>D1-D3:CHINO @NIMMAN Luxury Boutique Hotel<br>D3-D6:美利亞酒店</h2>
+            <div class="info-box">
+                <b>CHINO @NIMMAN Luxury Boutique Hotel地址：</b>18, 8 Nimmanahaeminda Road, Suthep, Mueang Chiang Mai District, Chiang Mai 50200泰國
+                <p style="margin-top: 10px;">
+                    <a href="https://www.google.com/maps/place/CHINO+@NIMMAN+Luxury+Boutique+Hotel/@18.7978999,98.9655472,17z/data=!3m1!4b1!4m9!3m8!1s0x30da3b66693d3c7f:0x51a7c8b4ae1175c1!5m2!4m1!1i2!8m2!3d18.7978999!4d98.9655472!16s%2Fg%2F11vd66p_16?authuser=0&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank"style="padding: 15px;">啟動 Google Maps 一鍵導航</a>
+                </p>
+               <b>美利亞酒店地址：</b>46, 48 Charoen Prathet Rd, Chang Khlan Sub-district, Mueang Chiang Mai District, Chiang Mai 50100泰國
+                <p style="margin-top: 10px;">
+                    <a href="https://www.google.com/maps/place/%E6%B8%85%E9%82%81%E7%BE%8E%E5%88%A9%E4%BA%9E%E9%85%92%E5%BA%97/@18.7853022,99.0015002,18z/data=!3m1!4b1!4m9!3m8!1s0x30da3bae54e74dd3:0x4db450713b90aedf!5m2!4m1!1i2!8m2!3d18.7852997!4d99.0027877!16s%2Fg%2F11j5j5h4lc?entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D" class="nav-btn" target="_blank"style="padding: 15px;">啟動 Google Maps 一鍵導航</a>
+                </p>
+
+        </table>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div id="metro" class="page">
+    <div class="container-inner">
+        <!-- 1. 京成電鐵機場轉乘 -->
+        <div class="card highlight">
+            <h2>市區內主要交通工具</h2>
+            <b>🚕 Grab (泰國Uber)：</b><br>
+                <li>最推薦。不需喊價、可線上下支付、車資透明、有冷氣，適合兩人以上或夜晚出行。</li>
+            <b>🚕 Bolt：</b><br>
+                <li>類似Grab但有時價格更便宜的叫車軟體。</li>
+            <b>🛺 紅色雙條車 (Songthaew)：</b><br>
+                <li>最在地化。適合短程，上車前需確認目的地並喊價，市區內通常每人 20-30 泰銖。</li>
+            <b>🛺 嘟嘟車 (Tuk-tuk)：</b><br>
+                <li>適合體驗與短程，上車前必須先議價，通常 100 泰銖起跳。</li>
+            <b>🚌 RTC 清邁市區巴士：</b><br>
+                <li>有空調，固定路線，單程約 50 泰銖，可用手機App追蹤。</li>
+               </div>
+                </div>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <div id="safety" class="page">
+        <div class="card">
+            <h2 style="color: var(--danger);">🚨 緊急應急</h2>
+
+        <table>
+
+            <tr><th>單位</th><th>聯絡電話</th><th>備註</th></tr>
+
+            <tr><td>駐泰國台北經濟文化辦事處 (緊急聯絡電話)</td><td>+66-2-119-3555</td><td>護照遺失</td></tr>
+
+            <tr><td>駐泰國代表處Line緊急救助專線</td><td>Taiwan119</td><td></td></tr>
+
+            <tr><td>泰國觀光警察熱線</td><td>1155</td><td>緊急事故（24小時，中文服務）</td></tr>
+
+            <tr><td>泰國緊急醫療救護</td><td>1669</td><td>醫療救護</td></tr>
+
+            <tr><td>泰國報警電話</td><td>191</td><td></td></tr>
+
+            <tr><td>清邁旅遊警察輔助中心 (TAC)</td><td>(+66) 081 796 7015</td><td></td></tr>
+          
+            <tr><td>旅遊投訴/諮詢 (旅遊局)</td><td>1672</td><td></td></tr>
+
+        </table>
+            <h3>📄 緊急狀況應對建議</h3>
+            <b>財物遺失/交通事故:</b><br>
+                <li>務必在當地警察機關報警並領取報案回執，以便後續保險理賠。</li>
+          <b>旅遊糾紛: </b><br>
+                <li>可透過觀光警察熱線 1155 或消費者保護辦公室 1166 尋求協助。</li>
+          <b>下載APP:</b><br>
+                <li> 可下載「Thailand Tourist Police App」尋求即時GPS定位與中文翻譯幫助。</li>
+        </div>
+    </div>
+
+    <div id="family" class="page">
+        <div class="card">
+            
+               <div class="info-box">
+    <b>🌡️ 天氣與穿搭：</b><br>
+    <li>白天溫暖宜人，早晚溫差大。<br>
+    建議：穿短袖、短褲、短裙，但應準備薄外套或針織衫。若去清萊或高山地區，需備輕便羽絨或較厚外套。</li>
+               </div>
+               <div class="info-box">
+    <b>😷空汙與燒山季：</b><br>     
+                <li>2月下旬開始，清邁會進入「燒山期」空氣品質下降，敏感族群建議攜帶N95口罩。</li>
+               </div>
+          <div class="info-box">
+    <b>🕌參拜禁忌：</b><br>     
+                <li>進入寺廟需脫鞋，服裝整齊，不穿短褲、短裙或露肩衣物。</li>
+               </div>
+          <div class="info-box">
+    <b>💵貨幣與消費：</b><br>     
+                <li>泰國以現金為主，建議兌換足夠泰銖，或使用信用卡。小費在餐飲、按摩服務中算常見習慣。</li>
+               </div>
+            </ul>
+        </div>
+    </div>
+
+    <div id="finance" class="page">
+        <div class="card">
+            <h2>💰 預算總計 (每人份)</h2>
+            <table>
+                <tr><td>交通總計</td><td>3,000 銖</td></tr>
+                <tr><td>餐飲/門票</td><td>10,000 銖</td></tr>
+                <tr style="font-weight: bold; color: var(--success);"><td>總估計</td><td>13,000銖 (不含購物)</td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Thailand Chiang Mai - 行程手冊 V1.0</p>
+</footer>
+
+
+<script>
+    // 主分頁控制
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        event.currentTarget.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // 子分頁控制
+    function showSub(subId, btn, parentId) {
+        const parent = document.getElementById(parentId);
+        parent.querySelectorAll('.item-content').forEach(c => c.classList.remove('active'));
+        parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(subId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // 文字複製
+    function copyText(text) {
+        navigator.clipboard.writeText(text);
+        alert('已複製到剪貼簿：' + text);
+    }
+  // 控制返回頂部按鈕的顯示與隱藏
+window.onscroll = function() {
+    const btn = document.getElementById("backToTop");
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "flex";
+    } else {
+        btn.style.display = "none";
+    }
+};
+
+// 平滑滾動回頂部
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth' // 平滑滾動效果
+    });
+}
+  // 清單勾選功能（修正版）
+function updateChecklist() {
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const checked = document.querySelectorAll('#checklist input:checked').length;
+    const total = checkboxes.length;
+    document.getElementById('progress').textContent = `${checked}/${total} 完成`;
+    
+    if (checked === total) {
+        const card = document.querySelector('#prepare .card');
+        card.style.borderTop = '8px solid var(--success)';
+        card.style.boxShadow = '0 8px 25px rgba(46,125,50,0.2)';
+    }
+}
+
+function checkAll() {
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+    checkboxes.forEach(cb => cb.checked = !allChecked);
+    updateChecklist();
+}
+
+function resetChecklist() {
+    document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => cb.checked = false);
+    updateChecklist();
+    const card = document.querySelector('#prepare .card');
+    card.style.borderTop = '8px solid var(--primary)';
+    card.style.boxShadow = '0 6px 20px rgba(0,0,0,0.05)';
+}
+
+// ✅ 修正：只監聽 checkbox 變化，不影響其他點擊
+document.addEventListener('change', function(e) {
+    if (e.target.matches('#checklist input[type="checkbox"]')) {
+        updateChecklist();
+    }
+});
+
+// SPA 頁面切換
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+}
+  
+
+
+
+// 子導航切換（加強版）
+function showSub(id, btnEl) {
+    // 移除所有 item-content 的 active
+    document.querySelectorAll('.item-content').forEach(c => c.classList.remove('active'));
+    // 移除所有 sub-btn 的 active  
+    document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    // 顯示指定內容 + 激活按鈕
+    document.getElementById(id).classList.add('active');
+    btnEl.classList.add('active');
+}
+
+// 返回頂部
+window.onscroll = () => {
+    document.querySelector('.back-to-top').style.display = window.scrollY > 300 ? 'flex' : 'none';
+};
+
+// 頁面載入完成後恢復勾選狀態
+window.addEventListener('load', () => {
+    const saved = localStorage.getItem('checklist');
+    if (saved) {
+        JSON.parse(saved).forEach((checked, i) => {
+            const cb = document.querySelectorAll('#checklist input')[i];
+            if (cb) cb.checked = checked;
+        });
+        updateChecklist();
+    }
+});
+
+// 儲存勾選狀態
+document.addEventListener('change', (e) => {
+    if (e.target.matches('#checklist input[type="checkbox"]')) {
+        const states = Array.from(document.querySelectorAll('#checklist input')).map(cb => cb.checked);
+        localStorage.setItem('checklist', JSON.stringify(states));
+        updateChecklist();
+    }
+});
+
+  function calcFare() {
+    const from = document.getElementById('from-station').value;
+    const to = document.getElementById('to-station').value;
+    const fares = {
+        '藏前站': { '成田機場': '¥2,570 (N\'EX)', '上野站': '¥220', '新宿站': '¥380' },
+        '上野站': { '成田機場': '¥1,470', '藏前站': '¥220', '新宿站': '¥200' }
+    };
+    const result = fares[from]?.[to] || '查無路線，請確認';
+    document.getElementById('fare-result').textContent = `${from} → ${to}：${result}`;
+}
+// 🔥 D2專屬篩選（超簡潔版）
+function filterD2Shops(cat) {
+    // 高亮按鈕
+    document.querySelectorAll('#d2 .filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // 只篩選D2表格
+    const rows = document.querySelectorAll('#d2-shops-table tbody tr');
+    rows.forEach(row => {
+        const tags = row.dataset.tags.toLowerCase();
+        
+        if (cat === '全部') {
+            row.style.display = '';
+        } else {
+            row.style.display = tags.includes(cat.toLowerCase()) ? '' : 'none';
+        }
+    });
+}
+
+// 🔥 終極版：D2+阿美橫通用篩選（刪除所有舊版）
+function filterShops(filter) {
+    // 1. 高亮按鈕
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // 2. 所有表格（D2+阿美橫）
+    const allTables = ['#ame-table', '#asakusa-table', '#shibuya-table'];
+
+    allTables.forEach(tableId => {
+        if (!document.querySelector(tableId)) return;  // 表格不存在跳過
+        
+        const rows = document.querySelectorAll(`${tableId} tbody tr`);
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const tags = (row.dataset.tags || '').toLowerCase();
+            let showRow = false;
+
+          
+            // D2專用（淺草/隅田/澀谷）
+            if (filter === 'd2-all') { showRow = true; }
+            else if (filter === 'asakusa-only') { showRow = tags.includes('asakusa'); }
+            else if (filter === 'd2-snack') { showRow = tags.includes('snack'); }
+            else if (filter === 'd2-souvenir') { showRow = tags.includes('souvenir'); }
+            else if (filter === 'sumida-snack') { showRow = tags.includes('sumida'); }
+            else if (filter === 'chidori-snack') { showRow = tags.includes('chidori'); }
+            else if (filter === 'shibuya-snack') { showRow = tags.includes('shibuya'); }
+            
+            // 阿美橫通用（其他Day）
+            else if (filter === 'all') { showRow = true; }
+            else if (filter.startsWith('asakusa-')) {
+                showRow = tags.includes(filter.replace('asakusa-', '').toLowerCase());
+            }
+            else if (filter.startsWith('sumida-')) {
+                showRow = tags.includes(`sumida-${filter.replace('sumida-', '').toLowerCase()}`);
+            }
+            else if (filter.startsWith('shibuya-')) {
+                showRow = tags.includes(`shibuya-${filter.replace('shibuya-', '').toLowerCase()}`);
+            }
+            else {
+                showRow = tags.includes(filter.toLowerCase());
+            }
+
+            row.style.display = showRow ? '' : 'none';
+            if (showRow) visibleCount++;
+        });
+
+        // 3. 無結果提示
+        let noResult = document.querySelector(`${tableId} + .no-results`) || 
+                       document.querySelector('.no-results');
+        if (visibleCount === 0 && !noResult) {
+            noResult = document.createElement('div');
+            noResult.className = 'no-results';
+            noResult.style.cssText = 'padding:20px;color:#999;text-align:center;font-size:14px;background:#f8f9fa;margin:10px 0;border-radius:8px;';
+            document.querySelector(tableId).parentNode.appendChild(noResult);
+        }
+        if (noResult) {
+            noResult.textContent = visibleCount === 0 ? '❌ 暫無此類店家' : '';
+            noResult.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    });
+}
+
+function showDay(dayId) {
+    // 1. 隱藏所有頁面
+    document.querySelectorAll('.item-content').forEach(page => {
+        page.classList.remove('active');
+        page.style.display = 'none';
+    });
+    
+    // 2. 顯示目標頁
+    const targetPage = document.getElementById(dayId);
+    if (targetPage) {
+        targetPage.classList.add('active');
+        targetPage.style.display = 'block';
+        
+        // 3. 重置篩選（D3專用）
+        const resetBtn = targetPage.querySelector('.filter-btn.active');
+        if (resetBtn) resetBtn.click();
+    }
+}
+
+// 🔥 D3專屬篩選函數
+function filterD3Shops(cat) {
+    // 1. 高亮按鈕
+    document.querySelectorAll('#d3 .filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+
+    // 2. 篩選D3表格
+    const rows = document.querySelectorAll('#d3-shops-table tbody tr');
+    let count = 0;
+    
+    rows.forEach(row => {
+        const tags = (row.dataset.tags || '').toLowerCase();
+        const show = (cat === '全部') || tags.includes(cat.toLowerCase());
+        
+        row.style.display = show ? '' : 'none';
+        if (show) count++;
+    });
+}
+
+// 🔥 頁面載入時初始化D3篩選數量
+document.addEventListener('DOMContentLoaded', function() {
+    const allBtn = document.querySelector('#d3 .filter-tags .filter-btn');
+    if (allBtn) {
+        const total = document.querySelectorAll('#d3-shops-table tbody tr').length;
+        allBtn.textContent = `全部(${total})`;
+    }
+});
+
+// Google地圖導航
+function navTo(query) {
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank');
+}
+  
+  
+</script>
+  
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">TOP</button>
+</body>
+</html>
